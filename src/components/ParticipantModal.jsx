@@ -114,6 +114,7 @@ export default function ParticipantModal({ participant, participants = [], cours
           <input id="pm-email" className="finput" type="email" value={form.email} onChange={e => f('email', e.target.value)}
             aria-invalid={!!errors.email} aria-describedby={errors.email ? 'pm-email-err' : undefined}/>
           {errors.email && <span id="pm-email-err" style={{ fontSize:11, color:'var(--orange-d)' }}>{errors.email}</span>}
+          </div>
         </div>
 
       {/* Estado / Pago / Acceso */}
