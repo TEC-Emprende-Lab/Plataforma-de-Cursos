@@ -37,7 +37,11 @@ export default function ParticipantModal({ participant, participants = [], cours
   const validate = () => {
     const e = {}
     if (!form.name.trim())  e.name  = 'Requerido'
-    if (!form.email.trim()) e.email = 'Requerido'
+       // El correo es obligatorio al crear; al editar es opcional, porque la
+    // importación CSV admite participantes sin correo.
+    if (!String(form.email || '').trim()) {
+      if (!participant) e.email = 'Requerido'
+    }
     else if (!isValidEmail(form.email)) e.email = 'Formato inválido'
     else {
       const dup = findDuplicateByEmail(form.email, participants, participant?.id)
@@ -105,13 +109,12 @@ export default function ParticipantModal({ participant, participants = [], cours
             aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'pm-phone-err' : undefined}/>
           {errors.phone && <span id="pm-phone-err" style={{ fontSize:11, color:'var(--orange-d)' }}>{errors.phone}</span>}
         </div>
-        <div style={{ gridColumn:'1/-1' }}>
-          <label className="text-sm text-muted" htmlFor="pm-email" style={{ display:'block', marginBottom:4 }}>Correo electrónico *</label>
+               <div style={{ gridColumn:'1/-1' }}>
+          <label className="text-sm text-muted" htmlFor="pm-email" style={{ display:'block', marginBottom:4 }}>Correo electrónico{participant ? '' : ' *'}</label>
           <input id="pm-email" className="finput" type="email" value={form.email} onChange={e => f('email', e.target.value)}
             aria-invalid={!!errors.email} aria-describedby={errors.email ? 'pm-email-err' : undefined}/>
           {errors.email && <span id="pm-email-err" style={{ fontSize:11, color:'var(--orange-d)' }}>{errors.email}</span>}
         </div>
-      </div>
 
       {/* Estado / Pago / Acceso */}
       <div className="modal-grid-3" style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:12, marginBottom:14 }}>
